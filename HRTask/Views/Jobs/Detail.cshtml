@@ -1,0 +1,15 @@
+﻿@model Job
+@{
+	ViewData["Title"] = "Detail";
+}
+<h2 class="fw-bold mb-3">Details of job</h2>
+<div class="col-lg-8" style="height: 100vh;">
+    <div class="card bg-light mb-3" style="color:#000000;">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Title</h5>
+            <p class="card-text">@Model.Description</p>
+            <a asp-action="Create" asp-controller="Applicants" class="btn btn-dark">Apply</a>
+            <a asp-action="Index" class="btn btn-dark">Back</a>
+        </div>
+    </div>
+</div>

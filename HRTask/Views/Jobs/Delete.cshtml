@@ -1,0 +1,25 @@
+﻿@model Job
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="modal d-block" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure for delete!</p>
+            </div>
+            <div class="modal-footer">
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+                <form asp-action="DeleteConfirmed" asp-controller="Jobs" asp-route-id="@Model.Id" method="post">
+               @*      <input asp-for="Id" type="hidden" />  *@            
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

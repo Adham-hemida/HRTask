@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Applicant>
+@{
+	ViewData["Title"] = "Applicants";
+}
+<a class="btn btn-secondary mb-2" asp-action="Create">
+	New</a>
+<table class="table">
+	<thead>
+		<tr class="table-light">
+			<th scope="row">Id</th>
+			<th>FullName</th>
+			<th>Email</th>
+			<th>Address</th>
+			<th>Phone</th>
+			<th>Cv</th>
+			<th>Job</th>
+			<th colspan="2" style="text-align:center" class="ms-1">Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Id</td>
+				<td>@item.FullName</td>
+				<td>@item.Email</td>
+				<td>@item.Address</td>
+				<td>@item.Phone</td>
+				<td>
+					<a href="~/Files/@item.CvURL" download>@item.CvURL</a>
+				</td>
+				<td>@item.Job.Title</td>
+				<td>
+					<a class="btn btn-secondary mb-2" href="/Applicants/Edit/@item.Id">Edit</a>
+				</td>
+				@if (User.IsInRole("Admin"))
+				{
+					<td>
+						<a class="btn btn-secondary mb-2" href="/Applicants/Delete/@item.Id">Delete</a>
+				</td>
+				}
+			</tr>
+		}
+	</tbody>
+</table>

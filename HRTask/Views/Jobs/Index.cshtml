@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Job>
+@{
+	ViewData["Title"] = "Jobs";
+}
+<h2  class="mb-3 fw-bold text-center">Jobs</h2>
+
+<div class="container">
+	@if (User.IsInRole("Admin"))
+	{
+		<div class="mb-3">
+
+			<a asp-action="Create" class="btn btn-light hov">Create</a>
+		</div>
+	}
+	<div class="row">
+
+		@foreach (var item in Model)
+		{
+			<div class="col-md-6 col-lg-4 mb-3 hov">
+				<div class="card rounded "  style=" background-color:#44D9E8">
+					<div class="card-body" style="color:#000000;">
+						<h5 class="card-title fw-bold">@item.Title</h5>
+						<p class="card-text">For more details about this @item.Title job, click the Details button...</p>
+						<a asp-action="Detail" class="btn btn-dark hov" asp-route-id="@item.Id">Detail</a>
+						<a asp-action="Create" asp-controller="Applicants" class="btn btn-dark hov">Apply</a>
+
+						@if (User.IsInRole("Admin"))
+						{
+							
+							<a asp-action="Edit" class="btn btn-dark hov" asp-route-id="@item.Id">Edit</a>
+							<a class="btn btn-dark hov" href="/Jobs/Delete/@item.Id">Delete</a>
+						}
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+
+</div>
+<style>
+	.hov {
+		transition: 1s;
+		cursor: pointer;
+	}
+
+	.hov:hover {
+		transform: scale(1.1);
+	}
+</style>
